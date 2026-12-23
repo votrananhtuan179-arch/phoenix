@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 768 512" role="img" aria-labelledby="title desc">
+  <title id="title">Phượng hoàng lửa</title>
+  <desc id="desc">Phượng hoàng dang cánh với nhiều lớp lông vàng cam, hòa cùng hình ngọn lửa vàng cam trên nền đen.</desc>
+  <defs>
+    <linearGradient id="flame" x1=".1" y1="1" x2=".85" y2="0">
+      <stop offset="0" stop-color="#ffb51c"/><stop offset=".52" stop-color="#ff6418"/><stop offset="1" stop-color="#ed2638"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="1" x2=".8" y2="0">
+      <stop offset="0" stop-color="#ff5719"/><stop offset=".38" stop-color="#ff9d19"/><stop offset=".74" stop-color="#ffe44f"/><stop offset="1" stop-color="#fff5ad"/>
+    </linearGradient>
+    <linearGradient id="body" x1=".2" y1="1" x2=".8" y2="0">
+      <stop offset="0" stop-color="#ff7417"/><stop offset=".55" stop-color="#ffc72b"/><stop offset="1" stop-color="#fff3a0"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ff8a18" stop-opacity=".38"/><stop offset="1" stop-color="#ff4c12" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="768" height="512" rx="42" fill="#080809"/>
+  <ellipse cx="384" cy="342" rx="282" ry="130" fill="url(#glow)" filter="url(#soft)"/>
+  <!-- Flame mark from reference 2, enlarged as the fiery base -->
+  <path d="M386 462c-112 0-190-58-190-145 0-50 31-89 72-121-8 42 7 63 27 68 1-61 31-109 74-153 31-31 40-61 32-88 64 35 91 85 83 133 21-13 34-34 38-58 38 47 62 99 62 159 0 117-79 205-198 205Z" fill="url(#flame)" opacity=".72"/>
+  <!-- broad phoenix silhouette -->
+  <g fill="url(#feather)" stroke="#31100a" stroke-width="4" stroke-linejoin="round">
+    <path d="M371 270C302 210 236 150 111 91c18 32 42 59 72 82-52-29-99-39-143-33 41 22 75 50 103 84-43-21-83-25-120-12 56 26 99 63 127 111 21 37 57 61 111 70l102-49 25-74-17-40Z"/>
+    <path d="M397 270c69-60 135-120 260-179-18 32-42 59-72 82 52-29 99-39 143-33-41 22-75 50-103 84 43-21 83-25 120-12-56 26-99 63-127 111-21 37-57 61-111 70l-102-49-25-74 17-40Z"/>
+    <!-- chest and long neck -->
+    <path d="M364 226c-23-25-32-53-22-80 11-30 41-48 79-48l47 3-37 19 43 15-50 14c-4 27-17 49-41 66-1 35 8 72 31 111l-39 89-51-72c23-45 30-83 21-117-9 2-17 2-25 0Z"/>
+    <!-- head, hooked beak, eye, crest -->
+    <path d="M408 105c20-23 46-30 78-21l31 10-26 11 27 14-37 5c-11 13-25 20-43 22-17-7-29-18-37-33l7-8Z"/>
+    <path d="M408 104c-18-22-42-33-71-31 21 13 33 28 36 45 12-10 24-15 35-14Z"/>
+  </g>
+  <!-- dozens of tapered feather lines, following the swept wings -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#fff09a" stroke-width="3.2" opacity=".92">
+      <path d="M374 269C313 217 243 163 126 106M368 282C296 244 218 202 78 148M360 298C287 274 211 242 55 192M354 316C284 302 211 280 37 239M359 333C293 332 226 323 65 289M375 349C316 365 256 369 106 345"/>
+      <path d="M390 269c61-52 131-106 248-163M396 282c72-38 150-80 290-134M404 298c73-24 149-56 296-106M410 316c70-14 143-36 317-77M405 333c66-1 133-10 294-44M389 349c59 16 119 20 269-4"/>
+    </g>
+    <g stroke="#ff7b19" stroke-width="5" opacity=".92">
+      <path d="M335 261C278 210 221 176 168 150M329 282c-71-34-129-52-197-68M324 307c-71-14-128-17-191-9M336 335c-68 9-112 8-166-1"/>
+      <path d="M429 261c57-51 114-85 167-111M435 282c71-34 129-52 197-68M440 307c71-14 128-17 191-9M428 335c68 9 112 8 166-1"/>
+    </g>
+    <g stroke="#ffd038" stroke-width="2.5" opacity=".95">
+      <path d="M348 247C286 183 226 139 151 117M343 255C275 197 207 160 99 130M337 273C258 230 182 204 66 173M342 290C263 258 180 236 48 211M347 310C269 289 189 272 51 257M355 326C283 319 209 306 76 303"/>
+      <path d="M416 247c62-64 122-108 197-130M421 255c68-58 136-95 244-125M427 273c79-43 155-69 271-100M422 290c79-32 162-54 294-79M417 310c78-21 158-38 295-53M409 326c72-7 146-20 279-23"/>
+    </g>
+  </g>
+  <!-- flame-shaped heart in the breast echoes the original icon -->
+  <path d="M383 385c-28-20-40-43-37-66 2-17 11-31 25-45-1 19 5 29 13 31 5-23 17-39 36-58 8 22 9 39 2 52 10-5 16-13 18-23 12 18 18 36 15 54-4 26-25 48-55 55-7 2-12 2-17 0Z" fill="#fff3a0" opacity=".95"/>
+  <circle cx="459" cy="112" r="4.5" fill="#170a07"/>
+</svg>

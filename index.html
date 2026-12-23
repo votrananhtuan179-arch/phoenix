@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Phoenix — Tiến trình kế hoạch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <svg class="visual-filters" aria-hidden="true" focusable="false"><defs><filter id="phoenix-remove-black" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .8 .8 .8 0 0"/></filter><filter id="phoenix-remove-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.6 -.6 -.6 1.6 0"/></filter></defs></svg>
+  <aside class="sidebar">
+    <div class="sidebar-head"><a class="brand" href="#home" aria-label="Phoenix, trang chủ">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Logo Phoenix"><path d="M24 3 29 15 41 9 34 21 45 27 31 29 35 43 24 34 13 43 17 29 3 27 14 21 7 9 19 15Z"/><path d="M24 18c-5 5-7 11-4 17l4-4 4 4c3-6 1-12-4-17Z" class="flame"/></svg>
+      <span>Phoenix</span>
+    </a><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Thu gọn thanh điều hướng" title="Thu gọn thanh điều hướng"><svg class="ui-icon chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="nav-link active" href="#home" data-page="home" aria-label="Trang chủ"><span class="nav-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="nav-label">Trang chủ</span></a>
+      <a class="nav-link" href="#short-term" data-page="short-term" aria-label="Lập kế hoạch trong ngày"><span class="nav-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="nav-label">Lập kế hoạch trong ngày</span></a>
+      <a class="nav-link" href="#long-term" data-page="long-term" aria-label="Mục tiêu dài hạn"><span class="nav-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-7"/><path d="M14 8h6v6"/></svg></span><span class="nav-label">Mục tiêu dài hạn</span></a>
+    </nav>
+    <div class="sidebar-footer"><button class="account-button" id="open-account" type="button" aria-label="Tài khoản"><span class="account-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><span class="sidebar-footer-label" id="sidebar-account-name">Tài khoản</span></button><button class="settings-button" id="open-settings" type="button" aria-label="Cài đặt" title="Cài đặt"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button></div>
+  </aside>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <section class="page active" id="home">
+      <header class="page-head"><div><h1>Hey, <span id="hero-account-name">...</span></h1><p class="hero-quote">“Giới hạn của mày là do chính mày đặt ra, chứ không phải do nguyên tắc hay bất cứ ai đặt cho mày cả.”</p></div></header>
+      <div class="streak-grid">
+        <article class="streak-card streak-current is-incomplete"><div class="card-top"><span class="card-label">Chuỗi hiện tại</span><span class="ember" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2.5c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-2.5 1.5-4.5 2.5-5.5.3 1.7 1.1 2.7 2 3.2C10.5 8.5 11.2 5.4 12 2.5Z"/></svg></span></div><div class="phoenix-display"><img src="assets/phoenix-gray.png" alt="Phượng hoàng xám (chưa hoàn thành nhiệm vụ hôm nay)" width="320" height="320" decoding="async"><div class="streak-number"><strong id="current-streak">0</strong></div></div><div class="streak-foot"><span class="streak-line"></span><span class="gray-streak"><img src="assets/flame-gray-transparent.png" alt="" width="34" height="34" decoding="async"><b id="gray-streak">0</b></span></div><p class="card-note">Bắt đầu chuỗi đầu tiên hôm nay.</p></article>
+        <article class="streak-card streak-best"><div class="card-top"><span class="card-label">Chuỗi dài nhất</span><span class="best-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-7"/><path d="M14 8h6v6"/></svg></span></div><div class="best-streak-line"></div><div class="phoenix-display"><img src="assets/phoenix-fire.png" alt="Phượng hoàng rực lửa" width="320" height="320" decoding="async"><div class="streak-number"><strong id="best-streak">0</strong></div></div></article>
+      </div>
+      <section class="progress-history" aria-labelledby="daily-progress-title">
+        <div class="section-head history-head"><div><h2 id="daily-progress-title">Tiến độ theo ngày</h2></div><div class="history-range-controls"><button type="button" id="history-prev" aria-label="Xem các ngày trước" title="Xem các ngày trước"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="history-next" aria-label="Xem các ngày sau" title="Xem các ngày sau"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+        <p class="sr-only" id="history-sr-summary" aria-live="polite"></p>
+        <div class="history-chart" role="group" aria-label="Biểu đồ phần trăm hoàn thành theo ngày"><div class="history-y-axis" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="history-scroll" id="history-scroll" tabindex="0" aria-label="Kéo ngang hoặc dùng phím mũi tên để xem các ngày"><div class="history-grid" id="history-grid"></div></div></div>
+      </section>
+      <section class="tasks-panel">
+        <div class="section-head"><div><h2>Việc cần làm hôm nay</h2><p id="task-summary">Hoàn thành 3 trên 5 việc để giữ chuỗi đỏ.</p></div><a class="text-link" href="#short-term" data-page="short-term"><span>Xem kế hoạch</span> <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+        <div class="progress-row"><div class="progress-track"><span id="today-progress" style="width:60%"></span></div><strong id="progress-label">60%</strong></div>
+        <div class="task-list" id="today-tasks"><p class="empty-state">Chưa có nhiệm vụ hôm nay. Hãy thêm việc đầu tiên vào kế hoạch.</p></div>
+        <div class="threshold"><span class="threshold-icon" aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M12 2.5c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-2.5 1.5-4.5 2.5-5.5.3 1.7 1.1 2.7 2 3.2C10.5 8.5 11.2 5.4 12 2.5Z"/></svg></span><span><strong>Mốc giữ chuỗi</strong> — Hoàn thành ít nhất 80% nhiệm vụ hôm nay.</span><span class="threshold-count">4 / 5 việc</span></div>
+      </section>
+    </section>
+
+    <section class="page" id="short-term">
+      <header class="page-head"><div><h1>Kế hoạch trong ngày</h1></div><button class="button button-red" id="add-task" type="button">+ Thêm nhiệm vụ</button></header>
+      <div class="date-bar"><button type="button" aria-label="Ngày trước"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button><div><strong>Thứ Ba, 19 tháng 12</strong><span>HÔM NAY</span></div><button type="button" aria-label="Ngày sau"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="date-today">Hôm nay</button></div>
+      <div class="short-tabs" role="tablist" aria-label="Các phần kế hoạch trong ngày">
+        <button class="short-tab active" role="tab" aria-selected="true" data-short-tab="plan">Kế hoạch cần làm</button>
+        <button class="short-tab" role="tab" aria-selected="false" data-short-tab="timeline">Timeline</button>
+      </div>
+      <div class="short-layout">
+        <section class="content-card plan-card" role="tabpanel" data-short-panel="plan"><div class="section-head"><div><h2>Kế hoạch cần làm</h2><p>Danh sách nhiệm vụ trong ngày</p></div><span class="count-pill" id="plan-count">5 nhiệm vụ</span></div>
+          <p class="empty-state date-unupdated-message" id="plan-unupdated" hidden>Nhiệm vụ chưa cập nhật cho ngày này.</p><div class="plan-head"><span></span><span>VIỆC CẦN LÀM</span><span>THỜI GIAN</span><span></span></div><div id="plan-list" class="plan-list"></div><p class="empty-state" id="plan-empty">Chưa có nhiệm vụ. Hãy thêm việc đầu tiên.</p><button class="add-inline" id="add-task-inline">+ Thêm nhiệm vụ mới</button>
+        </section>
+        <section class="content-card timeline-card" role="tabpanel" data-short-panel="timeline" hidden><div class="section-head"><div><h2>Timeline</h2><p>Lịch trình hôm nay</p></div><span class="today-dot">● Hôm nay</span></div><p class="empty-state date-unupdated-message" id="timeline-unupdated" hidden>Nhiệm vụ chưa cập nhật cho ngày này.</p>
+          <div class="timeline"></div><p class="empty-state" id="timeline-empty">Timeline sẽ hiện nhiệm vụ sau khi bạn thêm vào kế hoạch.</p>
+        </section>
+      </div>
+    </section>
+
+    <dialog class="task-dialog" id="task-dialog">
+      <form id="task-form">
+        <div class="dialog-head"><h2 id="task-dialog-title">Thêm nhiệm vụ</h2><button class="dialog-close" type="button" id="close-task-dialog" aria-label="Đóng">×</button></div>
+        <label class="form-field" for="task-title-input">Tên nhiệm vụ<input id="task-title-input" name="title" type="text" placeholder="Ví dụ: Đọc sách" required maxlength="80" aria-describedby="task-form-error"></label>
+        <div class="time-fields">
+          <div class="form-field"><span class="task-time-label">Bắt đầu</span><div class="time-spinner"><input name="startHour" type="number" min="1" max="12" step="1" value="09" required aria-label="Giờ bắt đầu" aria-describedby="task-form-error"><span>:</span><input name="startMinute" type="number" min="0" max="59" step="1" value="00" required aria-label="Phút bắt đầu" aria-describedby="task-form-error"><select name="startPeriod" aria-label="AM hoặc PM bắt đầu"><option value="AM">AM</option><option value="PM">PM</option></select></div></div>
+          <div class="form-field"><span class="task-time-label">Kết thúc</span><div class="time-spinner" id="end-time-spinner"><input name="endHour" type="number" min="1" max="12" step="1" value="09" required aria-label="Giờ kết thúc" aria-describedby="task-form-error"><span>:</span><input name="endMinute" type="number" min="0" max="59" step="1" value="30" required aria-label="Phút kết thúc" aria-describedby="task-form-error"><select name="endPeriod" aria-label="AM hoặc PM kết thúc"><option value="AM">AM</option><option value="PM">PM</option></select></div><label class="end-unknown-toggle"><input type="checkbox" name="endUnknown" id="task-end-unknown"><span>Không xác định</span></label></div>
+        </div>
+        <p class="form-error" id="task-form-error" role="alert" aria-live="assertive"></p>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-task">Hủy</button><button type="submit" class="button button-red">Lưu nhiệm vụ</button></div>
+      </form>
+    </dialog>
+    <dialog class="task-dialog" id="task-info-dialog">
+      <div class="confirm-content"><div class="dialog-head"><h2>Thông tin nhiệm vụ</h2><button class="dialog-close" type="button" id="close-task-info" aria-label="Đóng">×</button></div><dl class="task-metadata"><div><dt>Thời điểm nhập nhiệm vụ</dt><dd id="task-created-at"></dd></div><div><dt>Tài khoản nhập</dt><dd id="task-created-by"></dd></div></dl><div class="dialog-actions"><button type="button" class="button button-quiet" id="dismiss-task-info">Đóng</button></div></div>
+    </dialog>
+    <dialog class="task-dialog confirm-dialog" id="delete-dialog">
+      <div class="confirm-content">
+        <div class="dialog-head"><h2>Xóa nhiệm vụ?</h2><button class="dialog-close" type="button" id="close-delete-dialog" aria-label="Đóng">×</button></div>
+        <p>Bạn có chắc muốn xóa nhiệm vụ này không?</p>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-delete">Hủy</button><button type="button" class="button button-red" id="confirm-delete">Xóa nhiệm vụ</button></div>
+      </div>
+    </dialog>
+    <dialog class="task-dialog" id="calendar-task-dialog">
+      <form id="calendar-task-form">
+        <div class="dialog-head"><h2>Thêm nhiệm vụ theo ngày</h2><button class="dialog-close" type="button" id="close-calendar-dialog" aria-label="Đóng">×</button></div>
+        <label class="form-field">Tên nhiệm vụ<input name="title" type="text" placeholder="Ví dụ: Ôn tập chương 1" required maxlength="80"></label>
+        <fieldset class="form-field calendar-time-field"><legend>Thời gian (không bắt buộc)</legend><div class="time-spinner"><input name="hour" type="number" min="1" max="12" step="1" placeholder="HH" aria-label="Giờ" aria-describedby="calendar-time-error"><span>:</span><input name="minute" type="number" min="0" max="59" step="1" placeholder="MM" aria-label="Phút" aria-describedby="calendar-time-error"><select name="period" aria-label="AM hoặc PM"><option value="AM">AM</option><option value="PM">PM</option></select></div></fieldset>
+        <p class="form-error" id="calendar-time-error" role="alert" aria-live="assertive"></p>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-calendar-task">Hủy</button><button type="submit" class="button button-red">Lưu nhiệm vụ</button></div>
+      </form>
+    </dialog>
+    <dialog class="task-dialog confirm-dialog" id="calendar-delete-dialog">
+      <div class="confirm-content"><div class="dialog-head"><h2>Xóa nhiệm vụ?</h2><button class="dialog-close" type="button" id="close-calendar-delete" aria-label="Đóng">×</button></div><p>Bạn có chắc muốn xóa nhiệm vụ này không?</p><div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-calendar-delete">Hủy</button><button type="button" class="button button-red" id="confirm-calendar-delete">Xóa nhiệm vụ</button></div></div>
+    </dialog>
+    <dialog class="task-dialog" id="goal-edit-dialog">
+      <form id="goal-edit-form">
+        <div class="dialog-head"><h2 id="goal-dialog-title">Thêm mục tiêu tháng</h2><button class="dialog-close" type="button" id="close-goal-edit" aria-label="Đóng">×</button></div>
+        <label class="form-field">Tên nhiệm vụ<input name="title" type="text" required maxlength="80" placeholder="Ví dụ: Hoàn thành khóa học"></label>
+        <label class="form-field">Tháng thực hiện<input name="month" type="month" required></label>
+        <label class="form-field">Tiến độ (%)<input name="percent" type="number" min="0" max="100" step="1" required value="0"></label>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-goal-edit">Hủy</button><button type="submit" class="button button-red">Lưu thay đổi</button></div>
+      </form>
+    </dialog>
+    <dialog class="task-dialog confirm-dialog" id="goal-delete-dialog">
+      <div class="confirm-content"><div class="dialog-head"><h2>Xóa mục tiêu?</h2><button class="dialog-close" type="button" id="close-goal-delete" aria-label="Đóng">×</button></div><p>Bạn có chắc muốn xóa mục tiêu này không?</p><div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-goal-delete">Hủy</button><button type="button" class="button button-red" id="confirm-goal-delete">Xóa mục tiêu</button></div></div>
+    </dialog>
+
+    <section class="page" id="long-term">
+      <header class="page-head"><div><h1>Mục tiêu dài hạn</h1></div></header>
+      <div class="date-bar month-bar"><button type="button" aria-label="Tháng trước"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button><div><strong>Kế hoạch theo tháng</strong><span>THÁNG HIỆN TẠI</span></div><button type="button" aria-label="Tháng sau"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="date-today">Tháng này</button></div>
+      <section class="content-card calendar-card">
+        <div class="section-head"><div><h2>Lịch nhiệm vụ</h2></div><button class="button button-red" id="add-calendar-task">+ Thêm nhiệm vụ</button></div>
+        <div class="calendar-weekdays"><span>Thứ 2</span><span>Thứ 3</span><span>Thứ 4</span><span>Thứ 5</span><span>Thứ 6</span><span>Thứ 7</span><span>Chủ nhật</span></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="calendar-day-detail"><div class="calendar-day-head"><h3 id="calendar-selected-date"></h3><span id="calendar-task-count"></span></div><div id="calendar-task-list" class="calendar-task-list"></div></div>
+      </section>
+      <section class="content-card goals-card"><div class="section-head"><div><h2>Mục tiêu tháng</h2></div><div class="goal-section-actions"><button class="button button-red" id="add-goal">+ Thêm mục tiêu</button><span class="count-pill">3 mục tiêu</span></div></div>
+        <div class="goal-head"><span></span><span>TÊN NHIỆM VỤ</span><span>THÁNG</span><span>TIẾN ĐỘ</span><span></span></div>
+        <div class="goal-row" data-goal-id="goal-1" data-goal-month="2026-12"><span class="goal-number">01</span><div class="goal-name"><strong>Đọc 12 cuốn sách</strong></div><time>Tháng 12, 2026</time><div class="goal-progress"><div class="progress-track"><span style="width:66%"></span></div><b>66%</b></div></div>
+        <div class="goal-row" data-goal-id="goal-2" data-goal-month="2026-12"><span class="goal-number">02</span><div class="goal-name"><strong>Chạy bộ 100 km</strong></div><time>Tháng 12, 2026</time><div class="goal-progress"><div class="progress-track"><span style="width:42%"></span></div><b>42%</b></div></div>
+        <div class="goal-row" data-goal-id="goal-3" data-goal-month="2026-12"><span class="goal-number">03</span><div class="goal-name"><strong>Hoàn thành khóa học</strong></div><time>Tháng 12, 2026</time><div class="goal-progress"><div class="progress-track"><span style="width:75%"></span></div><b>75%</b></div></div>
+      </section>
+    </section>
+  </main>
+  <dialog class="task-dialog" id="goal-info-dialog">
+    <div class="confirm-content"><div class="dialog-head"><h2>Thông tin mục tiêu</h2><button class="dialog-close" type="button" id="close-goal-info" aria-label="Đóng">×</button></div><dl class="task-metadata"><div><dt>Thời điểm thêm mục tiêu</dt><dd id="goal-created-at"></dd></div><div><dt>Tài khoản thêm</dt><dd id="goal-created-by"></dd></div></dl><div class="dialog-actions"><button type="button" class="button button-quiet" id="dismiss-goal-info">Đóng</button></div></div>
+  </dialog>
+  <dialog class="task-dialog daily-detail-dialog" id="daily-detail-dialog">
+    <div class="confirm-content"><div class="dialog-head"><h2 id="daily-detail-title">Tiến độ ngày</h2><button class="dialog-close" type="button" id="close-daily-detail" aria-label="Đóng">×</button></div><p class="daily-detail-summary" id="daily-detail-summary"></p><ul class="daily-detail-list" id="daily-detail-list"></ul><div class="dialog-actions"><button type="button" class="button button-quiet" id="dismiss-daily-detail">Đóng</button></div></div>
+  </dialog>
+  <dialog class="task-dialog account-dialog" id="account-dialog">
+    <div class="auth-content">
+      <div class="dialog-head"><h2>Tài khoản Phoenix</h2><button class="dialog-close" id="close-account" type="button" aria-label="Đóng">×</button></div>
+      <form id="auth-form">
+        <div class="form-field register-only" hidden><label for="auth-username">Tên tài khoản</label><input id="auth-username" name="username" type="text" autocomplete="username" maxlength="40"></div>
+        <div class="auth-methods register-only" id="auth-methods" hidden><button type="button" class="auth-method active" data-auth-method="email">Gmail</button><button type="button" class="auth-method" data-auth-method="phone">Số điện thoại</button></div>
+        <label class="form-field" id="auth-identity-label">Gmail hoặc số điện thoại<input name="identity" type="text" autocomplete="username" placeholder="Nhập Gmail hoặc số điện thoại" required></label>
+        <label class="form-field register-only" hidden>Ngày tháng năm sinh<input name="birthdate" type="date"></label>
+        <label class="form-field">Mật khẩu<span class="password-wrap"><input name="password" type="password" autocomplete="current-password" minlength="6" required><button class="toggle-password" type="button" data-password-target="password" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <label class="form-field register-only" hidden>Nhập lại mật khẩu<span class="password-wrap"><input name="confirmPassword" type="password" autocomplete="new-password" minlength="6"><button class="toggle-password" type="button" data-password-target="confirmPassword" aria-label="Hiện mật khẩu" title="Hiện mật khẩu"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <button class="button button-red auth-submit" type="submit">Đăng nhập</button>
+        <p class="auth-note" id="auth-note">Giao diện tài khoản đang ở chế độ bản mẫu tĩnh.</p>
+        <div class="auth-switch login-only"><p>Nếu chưa có tài khoản thì nhấn vào mục đăng ký.</p><button class="button button-quiet" id="show-register" type="button">Đăng ký</button></div>
+        <div class="auth-switch register-only" hidden><p>Đã có tài khoản?</p><button class="button button-quiet" id="show-login" type="button">Quay lại đăng nhập</button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="task-dialog account-dialog" id="account-session-dialog">
+    <div class="auth-content"><div class="dialog-head"><h2 id="session-title">Tài khoản</h2><button class="dialog-close" id="close-account-session" type="button" aria-label="Đóng">×</button></div><p class="session-question" id="session-question">Bạn muốn đăng xuất hay đăng nhập tài khoản khác?</p><div class="session-actions"><button class="button button-quiet" id="switch-account" type="button">Đăng nhập tài khoản khác</button><button class="button button-red" id="logout-account" type="button">Đăng xuất</button></div></div>
+  </dialog>
+  <dialog class="task-dialog settings-dialog" id="settings-dialog">
+    <div class="settings-layout">
+      <aside class="settings-sidebar"><button id="close-settings" class="settings-back" type="button"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg> <span>Quay lại Phoenix</span></button><input id="settings-search" class="settings-search" type="search" placeholder="Tìm cài đặt" aria-label="Tìm cài đặt"><p class="settings-nav-group">Hồ sơ</p><button class="settings-nav-item active" type="button" data-settings-target="settings-account">Tài khoản</button><button class="settings-nav-item" type="button" data-settings-target="settings-motivation">Câu động lực</button><p class="settings-nav-group">Ứng dụng</p><button class="settings-nav-item" type="button" data-settings-target="settings-appearance">Giao diện</button><button class="settings-nav-item" type="button" data-settings-target="settings-language-section">Ngôn ngữ</button><button class="settings-nav-item" type="button" data-settings-target="settings-general">Tổng quát</button></aside>
+      <form class="settings-content" id="settings-form">
+        <header class="settings-page-heading"><h1>Tài khoản</h1><p>Xem và chỉnh sửa cài đặt Phoenix.</p></header>
+        <section class="settings-section" id="settings-account"><h2>Chi tiết tài khoản</h2><div class="settings-detail-row"><div><label for="setting-account-name"><strong>Tên tài khoản</strong></label><p>Tên hiển thị trong Phoenix.</p></div><input id="setting-account-name" name="accountName" type="text" maxlength="40" placeholder="Tên hiển thị"></div></section>
+        <section class="settings-section" id="settings-motivation"><div class="settings-detail-row"><div><label for="setting-motivation"><strong>Câu động lực</strong></label><p>Câu xuất hiện trên trang chủ.</p></div><textarea id="setting-motivation" name="motivation" rows="3" maxlength="220"></textarea></div></section>
+        <section class="settings-section" id="settings-appearance"><div class="settings-detail-row"><div><strong>Giao diện</strong><p>Chọn giao diện sáng hoặc tối.</p></div><div class="theme-picker" role="group" aria-label="Chọn giao diện"><button type="button" class="theme-choice" data-theme-choice="light" aria-label="Giao diện sáng" title="Giao diện sáng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><button type="button" class="theme-choice" data-theme-choice="dark" aria-label="Giao diện tối" title="Giao diện tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button></div><input id="setting-theme" name="theme" type="hidden" value="dark"></div></section>
+        <section class="settings-section" id="settings-language-section"><div class="settings-detail-row"><div><label for="setting-language"><strong>Ngôn ngữ</strong></label><p>Ngôn ngữ hiển thị của Phoenix.</p></div><select id="setting-language" name="language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></div></section>
+        <section class="settings-section" id="settings-general"><div class="settings-detail-row"><div><label for="setting-sidebar-collapsed"><strong>Thanh điều hướng</strong></label><p>Thu gọn thanh điều hướng bên trái.</p></div><input id="setting-sidebar-collapsed" type="checkbox"></div></section>
+        <p class="settings-status" id="settings-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

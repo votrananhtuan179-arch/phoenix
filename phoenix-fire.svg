@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Phượng hoàng giữa ngọn lửa</title>
+  <desc id="desc">Phượng hoàng vàng với đầu, mỏ, cánh dang rộng và đuôi rõ nét trên nền ngọn lửa cam đỏ.</desc>
+  <defs>
+    <linearGradient id="flame" x1=".18" y1="1" x2=".82" y2="0">
+      <stop offset="0" stop-color="#ffb51e"/><stop offset=".55" stop-color="#ff6819"/><stop offset="1" stop-color="#f42d38"/>
+    </linearGradient>
+    <linearGradient id="bird" x1=".2" y1="1" x2=".8" y2="0">
+      <stop offset="0" stop-color="#fff5a7"/><stop offset=".55" stop-color="#ffdc54"/><stop offset="1" stop-color="#fff8d2"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="84" fill="#09090b"/>
+  <!-- Large flame silhouette -->
+  <path d="M256 464c-94 0-165-62-165-151 0-49 25-91 65-125-5 39 8 57 25 65 2-59 31-102 70-145 26-29 35-57 29-86 57 34 79 82 73 127 19-12 32-32 36-55 35 43 57 92 57 151 0 119-78 219-190 219Z" fill="url(#flame)" stroke="#050506" stroke-width="12" stroke-linejoin="round"/>
+  <!-- Phoenix: clearly defined spread wings -->
+  <g fill="url(#bird)" stroke="#17100b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- left wing -->
+    <path d="M250 250c-39-49-88-79-150-88 13 20 30 36 51 47-39-7-73-4-103 9 25 12 49 27 69 47-32-7-59-3-82 9 35 13 65 35 88 65 18 24 44 39 77 42l52-65-2-66Z"/>
+    <!-- right wing -->
+    <path d="M262 250c39-49 88-79 150-88-13 20-30 36-51 47 39-7 73-4 103 9-25 12-49 27-69 47 32-7 59-3 82 9-35 13-65 35-88 65-18 24-44 39-77 42l-52-65 2-66Z" transform="translate(-10 0)"/>
+    <!-- body, neck, head, beak and crest -->
+    <path d="M252 224c-10-20-9-42 4-61 13-19 34-29 58-27l35 3-28 20 31 10-39 12c-1 22-10 41-25 56-4 29 3 61 22 95l-31 48-34-48c18-33 23-65 16-96-4-4-7-8-9-12Z"/>
+    <path d="M265 145c-15-25-37-39-65-43 18 18 25 34 24 52 14-9 28-12 41-9Z"/>
+    <!-- long tail feathers -->
+    <path d="M244 350c-26 28-43 57-49 88 25-15 46-34 61-57-3 29 1 53 12 73 13-27 19-54 17-81 14 23 33 41 57 54-9-32-26-59-53-81l-45 4Z"/>
+  </g>
+  <!-- feather separations -->
+  <g fill="none" stroke="#d88919" stroke-width="6" stroke-linecap="round">
+    <path d="M221 250c-33-30-71-47-113-52M210 276c-36-17-69-24-101-21M199 303c-25-8-47-10-67-7"/>
+    <path d="M291 250c33-30 71-47 113-52M302 276c36-17 69-24 101-21M313 303c25-8 47-10 67-7"/>
+  </g>
+  <circle cx="319" cy="157" r="4.5" fill="#17100b"/>
+</svg>
